@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asliddin Patxullayev | Premium Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Unbounded:wght@400;700;900&family=Playfair+Display:ital,wght@0,900;1,900&family=Inter:wght@400;500;700&family=Shadows+Into+Light&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-bg: #2d4a3e;
+            --accent-blue: #b4cee4;
+            --highlight: #f7a028;
+            --cream: #f4ecee;
+            --white: #ffffff;
+            --black: #1a1a1a;
+            --dark-card: #1f362c; /* To'q yashil-estetik fon */
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: var(--cream); color: var(--black); overflow-x: hidden; }
+
+        /* Silliq skrol effektini yoqish */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* --- PORTFOLIO SECTIONS --- */
+        .section { width: 100%; min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; position: relative; overflow: hidden; }
+
+        /* --- HERO --- */
+        .hero { background: var(--primary-bg); color: white; }
+        .hero-img-container { 
+            width: 100%; 
+            max-width: 500px;
+            aspect-ratio: 4 / 5; 
+            border-radius: 24px;
+            overflow: hidden; 
+            border: 1px solid rgba(255, 255, 255, 0.2); 
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .hero-img-container:hover { transform: scale(1.02) translateY(-5px); }
+        .hero-img-container img { width: 100%; height: 100%; object-fit: cover; }
+        .hero-text { font-family: 'Unbounded'; font-size: 5rem; line-height: 1.0; text-transform: uppercase; }
+
+        /* --- PROJECTS GRID --- */
+        .projects-section { background: var(--black); color: white; grid-template-columns: 1fr; padding: 100px 50px; }
+        .project-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 30px; margin-top: 50px; }
+        
+        .project-card { 
+            display: block;
+            aspect-ratio: 18 / 10; 
+            background: #181818; 
+            overflow: hidden; 
+            border-radius: 24px; 
+            border: 1px solid rgba(255, 255, 255, 0.08); 
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1); 
+            position: relative;
+        }
+        .project-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+        .project-card:hover {
+            transform: translateY(-10px) scale(1.01);
+            border-color: var(--accent-blue);
+            box-shadow: 0 30px 60px rgba(180, 206, 228, 0.15); 
+            cursor: pointer;
+        }
+        .project-card:hover img { transform: scale(1.05); }
+
+        /* --- KATTALASHTIRILGAN INDIVIDUAL LOYIHA SAHIFALARI --- */
+        .page {
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 1.4fr 0.9fr; /* Rasm qismi sezilarli darajada katta */
+            align-items: center;
+            gap: 60px;
+            padding: 80px 60px;
+            box-sizing: border-box;
+            position: relative;
+        }
+
+        /* O'ng va chap joylashuv almashganda grid tartibi */
+        .page.p-theme-spring, 
+        .page.p-theme-magazine, 
+        .page.p-theme-mono {
+            grid-template-columns: 0.9fr 1.4fr;
+        }
+
+        .project-left, .project-right { 
+            width: 100%; 
+            display: flex; 
+            flex-direction: column; 
+            justify-content: center;
+        }
+
+        /* Ulkan rasm konteyneri */
+        .project-img-wrap {
+            width: 100%;
+            height: auto;
+            max-height: 78vh;
+            overflow: hidden;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .project-img-wrap img { 
+            width: 100%; 
+            height: 100%;
+            max-height: 78vh;
+            object-fit: cover; 
+            object-position: center;
+            box-shadow: 0 30px 70px rgba(0,0,0,0.4); 
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .project-img-wrap:hover img {
+            transform: scale(1.02);
+        }
+
+        /* Matn bloki parametrlari */
+        .project-right, .page.p-theme-spring .project-right, 
+        .page.p-theme-magazine .project-right, .page.p-theme-mono .project-right {
+            padding: 20px 0;
+            max-width: 480px; 
+            justify-self: center; 
+        }
+
+        .project-num { font-family: 'Inter', sans-serif; font-size: 1rem; font-weight: bold; }
+        .project-title { font-family: 'Playfair Display', serif; font-size: 3.8rem !important; line-height: 1.05 !important; margin: 15px 0 25px 0; text-transform: uppercase; }
+        .project-info { font-family: 'Inter', sans-serif; font-size: 1.1rem; line-height: 1.7; margin-bottom: 30px; }
+        
+        .project-link { 
+            display: inline-block; 
+            padding: 14px 35px; 
+            border: 1px solid #fff; 
+            color: #fff; 
+            text-decoration: none; 
+            font-family: 'Inter', sans-serif; 
+            text-transform: uppercase; 
+            font-weight: 500; 
+            border-radius: 4px; 
+            transition: all 0.3s ease; 
+        }
+
+        /* Texnologiya taglari */
+        .project-tech-tags { display: flex; gap: 10px; margin-bottom: 30px; flex-wrap: wrap; }
+        .project-tech-tags span { padding: 6px 14px; font-size: 0.8rem; border-radius: 30px; font-family: 'Unbounded', sans-serif; text-transform: uppercase; }
+
+        /* ========================================== */
+        /* HAR BIR SAHIFA UCHUN ALOHIDA USLUBLAR     */
+        /* ========================================== */
+        
+        /* 1-Loyiha: Brutalist Dark */
+        .p-theme-dark { background: #0c0f12; color: #ffffff; }
+        .p-theme-dark .massive-title { font-family: 'Anton', sans-serif; font-size: 4.5rem !important; letter-spacing: 2px; line-height: 0.95 !important; }
+        .p-theme-dark .neon-text { color: #00ffaa; font-family: monospace; }
+        .p-theme-dark .project-tech-tags span { background: rgba(0, 255, 170, 0.1); color: #00ffaa; border: 1px solid rgba(0, 255, 170, 0.2); }
+        .mask-shadow img { border: 4px solid #00ffaa; box-shadow: 0px 0px 30px rgba(0,255,170,0.2); }
+        .btn-neon { border-color: #00ffaa !important; color: #00ffaa !important; font-family: 'Unbounded'; font-size: 0.85rem; }
+        .btn-neon:hover { background: #00ffaa !important; color: #0c0f12 !important; box-shadow: 0 0 15px #00ffaa; }
+
+        /* 2-Loyiha: Bahoriy Premium (Pastel) */
+        .p-theme-spring { background: #f3ebe1; color: #2d4a3e; }
+        .p-theme-spring .serif-title { font-family: 'Playfair Display', serif; font-size: 4rem !important; font-style: italic; color: #1f362c; font-weight: 900; }
+        .p-theme-spring .project-num { font-family: 'Shadows Into Light'; font-size: 2rem; color: #f7a028; }
+        .p-theme-spring .project-info { color: #3d5a4d; }
+        .p-theme-spring .project-tech-tags span { background: #2d4a3e; color: #f3ebe1; }
+        .soft-shadow img { border-radius: 40px 5px 40px 5px !important; box-shadow: 0 25px 50px rgba(45,74,62,0.15); }
+        .btn-minimal { border-color: #2d4a3e !important; color: #2d4a3e !important; border-radius: 30px !important; }
+        .btn-minimal:hover { background: #2d4a3e !important; color: #f3ebe1 !important; }
+
+        /* 3-Loyiha: Cyberpunk Matrix */
+        .p-theme-cyber { background: #12021c; color: #e5c1f5; }
+        .p-theme-cyber .cyber-title { font-family: 'Unbounded', sans-serif; font-weight: 900; color: #f000ff; text-shadow: 3px 3px 0px #00ffff; }
+        .p-theme-cyber .code-font { font-family: monospace; color: #00ffff; font-size: 1.2rem; }
+        .p-theme-cyber .project-tech-tags span { background: rgba(0, 255, 255, 0.1); color: #00ffff; border: 1px solid #00ffff; }
+        .frame-style img { border-left: 8px solid #f000ff; border-bottom: 8px solid #00ffff; border-radius: 0px !important; }
+        .btn-cyber { border: 2px solid #00ffff !important; color: #ffffff !important; background: linear-gradient(45deg, #f000ff, #00ffff); background-size: 200%; transition: 0.5s; }
+        .btn-cyber:hover { background-position: right; transform: skewX(-6deg); color: #fff !important; }
+
+        /* 4-Loyiha: High End Vogue / Prada Style */
+        .p-theme-magazine { background: #ffffff; color: #000000; }
+        .p-theme-magazine .magazine-title { font-family: 'Playfair Display', serif; font-weight: 900; font-size: 4.5rem !important; letter-spacing: -2px; line-height: 0.9 !important; }
+        .p-theme-magazine .serif-num { font-family: 'Playfair Display'; font-style: italic; font-size: 2.5rem; color: #888; display: block; margin-bottom: 10px; }
+        .p-theme-magazine .project-info { color: #444; text-align: justify; }
+        .p-theme-magazine .project-tech-tags span { border: 1px solid #000; color: #000; font-weight: bold; border-radius: 0px; }
+        .solid-border img { border-radius: 0px !important; border: 15px solid #f5f5f5; box-shadow: 0 30px 60px rgba(0,0,0,0.1); }
+        .btn-magazine { background: #000 !important; color: #fff !important; border-radius: 0px !important; font-weight: 900; text-align: center; }
+        .btn-magazine:hover { background: #333 !important; }
+
+        /* 5-Loyiha: Glassmorphism Future */
+        .p-theme-glass { background: radial-gradient(circle at top left, #1a2a6c, #b21f1f, #fdbb2d); }
+        .p-theme-glass .glass-title { font-family: 'Inter', sans-serif; font-weight: 800; color: #fff; }
+        .p-theme-glass .project-info { color: rgba(255,255,255,0.8); }
+        .p-theme-glass .project-tech-tags span { background: rgba(255, 255, 255, 0.2); color: #fff; backdrop-filter: blur(5px); }
+        .glass-card-wrap img { background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(15px); border: 1px solid rgba(255,255,255,0.2); padding: 15px; border-radius: 24px !important; }
+        .btn-glass { background: rgba(255,255,255,0.15) !important; color: #fff !important; border: 1px solid rgba(255,255,255,0.3) !important; backdrop-filter: blur(10px); border-radius: 12px !important; }
+        .btn-glass:hover { background: #fff !important; color: #1a2a6c !important; }
+
+        /* 6-Loyiha: Minimal Monochrome */
+        .p-theme-mono { background: #111111; color: #f5f5f5; }
+        .p-theme-mono .mono-title { font-family: 'Unbounded', sans-serif; font-weight: 300; font-size: 3.8rem !important; letter-spacing: -1px; }
+        .p-theme-mono .project-info { color: #999; }
+        .p-theme-mono .project-tech-tags span { background: #222; color: #aaa; }
+        .clean-img img { border-radius: 8px !important; filter: grayscale(100%); transition: filter 0.5s ease; }
+        .clean-img:hover img { filter: grayscale(0%); }
+        .btn-mono { border: none !important; border-bottom: 2px solid #fff !important; color: #fff !important; padding: 10px 5px !important; border-radius: 0px !important; }
+        .btn-mono:hover { transform: translateX(10px) !important; background: transparent !important; color: #fff !important; }
+
+        /* --- SOCIAL REACH --- */
+        .stats-section { background: var(--accent-blue); }
+        .stat-card { 
+            background: rgba(255,255,255,0.25); 
+            padding: 25px 40px; 
+            border-radius: 20px; 
+            width: 80%; 
+            margin-bottom: 20px; 
+            font-family: 'Unbounded'; 
+            font-size: 1.2rem; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center;
+            text-decoration: none; 
+            color: var(--black); 
+            border: 1px solid rgba(255,255,255,0.3);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1); 
+        }
+        .stat-card:hover { background: var(--white); transform: translateX(15px); box-shadow: 0 15px 30px rgba(0,0,0,0.08); }
+
+        /* --- ABOUT --- */
+        .about-section { background: var(--cream); }
+        .script-font { font-family: 'Shadows Into Light', cursive; font-size: 2rem; color: var(--highlight); }
+
+        /* --- EXPERIENCE --- */
+        .exp-section { background: var(--highlight); padding: 100px 50px; grid-template-columns: 1fr; }
+        .exp-container { max-width: 900px; margin: 60px auto 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 30px; }
+        .exp-item { 
+            background: rgba(244, 236, 238, 0.2);
+            border: 1px solid rgba(26, 26, 26, 0.1); 
+            padding: 35px; 
+            border-radius: 24px;
+            position: relative; 
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .exp-item::before { content: '✦'; position: absolute; right: 25px; top: 25px; font-size: 1.5rem; color: var(--black); opacity: 0.5; }
+        .exp-title { font-family: 'Unbounded'; font-size: 1.4rem; margin-bottom: 15px; font-weight: 700; color: var(--black); }
+        .exp-item p { line-height: 1.6; color: rgba(26, 26, 26, 0.85); font-size: 1.05rem; }
+        .exp-item:hover { background: var(--white); transform: translateY(-5px); box-shadow: 0 20px 40px rgba(0,0,0,0.05); }
+
+        /* --- SERVICES & SKILLS --- */
+        .services-section { background: var(--primary-bg); color: white; grid-template-columns: 1fr; padding: 100px 0; min-height: auto; }
+        .skills-wrapper {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 50px;
+        }
+        .skills-block {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 24px;
+            padding: 40px;
+            backdrop-filter: blur(10px);
+        }
+        .block-title {
+            font-family: 'Unbounded';
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+            color: var(--accent-blue);
+            margin-bottom: 30px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 15px;
+        }
+        .skills-grid { display: flex; flex-direction: column; gap: 20px; }
+        .skill-card {
+            background: var(--dark-card);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            padding: 20px 25px;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .skill-card:hover {
+            transform: translateX(8px);
+            border-color: var(--accent-blue);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+        .skill-header { display: flex; justify-content: space-between; align-items: center; }
+        .skill-name { font-family: 'Inter'; font-weight: 700; font-size: 1.05rem; color: var(--white); }
+        .skill-level { font-family: 'Unbounded'; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.5px; }
+        
+        .master { color: #87e0be; }
+        .advanced { color: var(--accent-blue); }
+        .intermediate { color: var(--highlight); }
+
+        .skill-bar { width: 100%; height: 4px; background: rgba(255,255,255,0.1); border-radius: 10px; overflow: hidden; }
+        .bar-fill { height: 100%; background: linear-gradient(90deg, var(--accent-blue), #87e0be); border-radius: 10px; }
+
+        .lang-card .lang-header { display: flex; justify-content: space-between; align-items: center; }
+        .lang-badge { font-family: 'Unbounded'; font-size: 0.7rem; padding: 4px 12px; border-radius: 20px; font-weight: 700; text-transform: uppercase; }
+        .native { background: rgba(135, 224, 190, 0.15); color: #87e0be; border: 1px solid rgba(135, 224, 190, 0.3); }
+        .b2 { background: rgba(180, 206, 228, 0.15); color: var(--accent-blue); border: 1px solid rgba(180, 206, 228, 0.3); }
+        .b1 { background: rgba(247, 160, 40, 0.15); color: var(--highlight); border: 1px solid rgba(247, 160, 40, 0.3); }
+        .lang-desc { font-size: 0.9rem; color: rgba(255, 255, 255, 0.6); line-height: 1.5; margin: 0; }
+
+        /* --- FOOTER --- */
+        .footer { background: var(--white); grid-template-columns: 1fr; text-align: center; padding: 120px 20px; min-height: 60vh !important; }
+        .flex-center { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 50px; }
+
+        /* --- RESPONSIVE (MEDIA QUERIES) --- */
+        @media (max-width: 1100px) {
+            .page, .page.p-theme-spring, .page.p-theme-magazine, .page.p-theme-mono { 
+                grid-template-columns: 1fr; 
+                gap: 40px;
+                padding: 60px 30px;
+            }
+            .project-img-wrap, .project-img-wrap img {
+                max-height: 50vh;
+            }
+            .project-right {
+                max-width: 100%;
+            }
+        }
+        @media (max-width: 1024px) {
+            .skills-wrapper { grid-template-columns: 1fr; padding: 0 30px; }
+            .exp-container { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 900px) { 
+            .section { grid-template-columns: 1fr; min-height: auto; } 
+            .hero-text { font-size: 3.5rem; } 
+            .project-grid { grid-template-columns: 1fr; }
+            .stat-card { width: 100%; }
+        }
+
+        /* PRINT */
+        @media print {
+            .no-print { display: none !important; }
+            body { background: white !important; }
+            .section { page-break-after: always; height: 100vh !important; }
+            * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="portfolio-view">
+        
+        <section class="section hero">
+            <div class="flex-center">
+                <div class="hero-img-container">
+                    <img src="aslnew.png" alt="Asliddin Patxullayev">
+                </div>
+            </div>
+            <div class="flex-center" style="align-items: flex-start;">
+                <h1 class="hero-text">Asliddin<br>Patxullayev</h1>
+                <p class="script-font" style="color: var(--accent-blue); margin-top: 25px;">Creative Frontend Developer</p>
+            </div>
+        </section>
+        <section class="section about-section">
+            <div class="flex-center">
+                <p class="script-font">Who is he?</p>
+                <h2 class="hero-text" style="font-size: 4rem; margin-top: 10px;">Asliddin</h2>
+            </div>
+            <div class="flex-center">
+                <p style="line-height: 1.8; font-size: 1.25rem; text-align: justify; font-weight: 500; opacity: 0.9;">
+                    Men zamonaviy, o'ta tez va foydalanuvchilar uchun mukammal moslashuvchan bo'lgan veb-interfeyslarni yaratuvchi Frontend dasturchiman. Kod yozishda toza arxitektura va estetik vizual yechimlarga alohida e'tibor qarataman. Har bir loyihaga shunchaki kod emas, balki raqamli san'at asari sifatida yondashaman.
+                </p>
+            </div>
+        </section>
+        <section class="section projects-section">
+            <h2 class="hero-text" style="text-align: center; font-size: 3.5rem; margin-bottom: 20px;">Selected Projects</h2>
+            <div class="project-grid">
+                <a href="#loyiha1" class="project-card"><img src="project.png" alt="Project 1"></a>
+                <a href="#loyiha2" class="project-card"><img src="project2.png" alt="Project 2"></a>
+                <a href="#loyiha3" class="project-card"><img src="project3.jpg" alt="Project 3"></a>
+                <a href="#loyiha4" class="project-card"><img src="project4.png" alt="Project 4"></a>
+            </div>
+        </section>
+        
+        <div class="page p-theme-glass" id="loyiha1">
+            <div class="project-left">
+                <div class="project-img-wrap glass-card-wrap"><img src="project.png" alt="Smart Learning Tool"></div>
+            </div>
+            <div class="project-right">
+                <span class="project-num">SYSTEM_01</span>
+                <h2 class="project-title glass-title">Smart Learning<br>Tool</h2>
+                <p class="project-info">Ta'lim jarayonlarini raqamlashtirish va mustaqil o'rganishni soddalashtirishga qaratilgan funksional dashboard tizimi.</p>
+                <div class="project-tech-tags"><span>EdTech</span><span>App Layout</span><span>Clean Code</span></div>
+                <a href="https://asliddin4007.github.io/kundalik/" target="_blank" class="project-link btn-glass">Launch Live</a>
+            </div>
+        </div>
+
+
+        <div class="page p-theme-spring" id="loyiha2">
+            <div class="project-right">
+                <span class="project-num">Project 02</span>
+                <h2 class="project-title serif-title">Renessans<br>Navruz</h2>
+                <p class="project-info">Renessans universitetida Navruz bayrami munosabati bilan maxsus yaratilgan qiziqarli va bahor mavzusidagi interaktiv raqamli platforma. Milliy qadriyatlar va zamonaviy UI uyg'unligi.</p>
+                <div class="project-tech-tags"><span>Interactive</span><span>UI/UX</span><span>Vanilla JS</span></div>
+                <a href="https://asliddin4007.github.io/Navruz/" target="_blank" class="project-link btn-minimal">View Project</a>
+            </div>
+            <div class="project-left">
+                <div class="project-img-wrap soft-shadow"><img src="project2.png" alt="Renessans Navruz"></div>
+            </div>
+        </div>
+
+        <div class="page p-theme-cyber" id="loyiha3">
+            <div class="project-left">
+                <div class="project-img-wrap frame-style"><img src="project3.jpg" alt="Infrastructure Platform"></div>
+            </div>
+            <div class="project-right">
+                <span class="project-num code-font">CTRL + 03</span>
+                <h2 class="project-title cyber-title">Code<br>Teach</h2>
+                <p class="project-info">Platforma asosan dasturlashga yangi kirib kelgan o'quvchilar uchun mo'ljallangan , platforma orqali o'quvchilar codelarni yozib o'rganishlari mumkin</p>
+                <div class="project-tech-tags"><span>Dashboard</span><span>Data Viz</span><span>Grid</span></div>
+                
+            </div>
+        </div>
+
+        <div class="page p-theme-magazine" id="loyiha4">
+            <div class="project-right">
+                <span class="project-num serif-num">№ 4</span>
+                <h2 class="project-title magazine-title">E-Commerce<br>System</h2>
+                <p class="project-info">Premium onlayn-do'kon va mahsulotlar katalogi tizimi. Yuqori tezlik, animatsiyalar va mukammal UX mantiq integratsiyasi.</p>
+                <div class="project-tech-tags"><span>Premium</span><span>E-comm</span><span>CSS Variables</span></div>
+                <a href="https://study-store-link.lovable.app" target="_blank" class="project-link btn-magazine">Open App</a>
+            </div>
+            <div class="project-left">
+                <div class="project-img-wrap solid-border"><img src="project4.png" alt="E-Commerce System"></div>
+            </div>
+        </div>
+
+
+
+        <section class="section exp-section">
+            <h2 class="hero-text" style="text-align: center; font-size: 3.5rem;">Core Expertise</h2>
+            <div class="exp-container">
+                <div class="exp-item">
+                    <div class="exp-title">Antigravity UI & Frontend</div>
+                    <p>Fizika qonunlarini chetlab o‘tuvchi interaktiv interfeyslar. Sichqoncha harakatiga sezgir, mikromodulli va 60 FPS silliqlikdagi "tirik" web-ilovalar yaratish.</p>
+                </div>
+                <div class="exp-item">
+                    <div class="exp-title">LLM & Gemini Prompting</div>
+                    <p>Sun'iy intellektni boshqarish san'ati. Gemini va GPT modellari uchun kontekstual promptlar yozish va aqlli tizimlarni web interfeysga integratsiya qilish.</p>
+                </div>
+                <div class="exp-item">
+                    <div class="exp-title">Cloud Infrastructure</div>
+                    <p>Loyihalarni zamonaviy bulutli (Cloud) platformalarga xavfsiz joylashtirish, server yuklamasini optimallashtirish va global yuqori tezlikni ta'minlash.</p>
+                </div>
+                <div class="exp-item">
+                    <div class="exp-title">Figma-to-Code Sorcery</div>
+                    <p>Murakkab UI/UX maketlarni Figma dizaynidan brauzerga pikselma-piksel aniqlikda ko‘chirish. Mukammal detallar va animatsiyalar bilan ishlash.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section services-section">
+            <div class="flex-center" style="padding-bottom: 20px;">
+                <h2 class="hero-text" style="font-size: 4rem;">Skills & Tech</h2>
+            </div>
+            
+            <div class="skills-wrapper">
+                <div class="skills-block">
+                    <h3 class="block-title">✦ TECH STACK & ENGINE</h3>
+                    <div class="skills-grid">
+                        <div class="skill-card">
+                            <div class="skill-header">
+                                <span class="skill-name">HTML5 / CSS3</span>
+                                <span class="skill-level master">Advanced / 80%</span>
+                            </div>
+                            <div class="skill-bar"><div class="bar-fill" style="width: 80%;"></div></div>
+                        </div>
+                        <div class="skill-card">
+                            <div class="skill-header">
+                                <span class="skill-name">JavaScript (ES6+)</span>
+                                <span class="skill-level advanced">Advanced / 85%</span>
+                            </div>
+                            <div class="skill-bar"><div class="bar-fill" style="width: 85%;"></div></div>
+                        </div>
+                        <div class="skill-card">
+                            <div class="skill-header">
+                                <span class="skill-name">Python</span>
+                                <span class="skill-level intermediate">Intermediate / 70%</span>
+                            </div>
+                            <div class="skill-bar"><div class="bar-fill" style="width: 70%;"></div></div>
+                        </div>
+                        <div class="skill-card">
+                            <div class="skill-header">
+                                <span class="skill-name">SQL / Databases</span>
+                                <span class="skill-level intermediate">Intermediate / 65%</span>
+                            </div>
+                            <div class="skill-bar"><div class="bar-fill" style="width: 65%;"></div></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="skills-block">
+                    <h3 class="block-title">✦ LINGUISTIC CAPACITY</h3>
+                    <div class="skills-grid">
+                        <div class="skill-card lang-card">
+                            <div class="lang-header">
+                                <span class="skill-name">Uzbek</span>
+                                <span class="lang-badge native">Native</span>
+                            </div>
+                            <p class="lang-desc">Ona tili — Mukammal va chuqur adabiy muloqot darajasi.</p>
+                        </div>
+                        <div class="skill-card lang-card">
+                            <div class="lang-header">
+                                <span class="skill-name">English</span>
+                                <span class="lang-badge b2">Elementary</span>
+                            </div>
+                            <p class="lang-desc">Texnik hujjatlar, xalqaro manbalar va professional muloqot tizimi.</p>
+                        </div>
+                        <div class="skill-card lang-card">
+                            <div class="lang-header">
+                                <span class="skill-name">Russian</span>
+                                <span class="lang-badge b1">Conversational</span>
+                            </div>
+                            <p class="lang-desc">Erkin og'zaki suhbat, texnik hamjamiyatlar bilan fikr almashish.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="section stats-section">
+            <div class="flex-center">
+                <h2 class="hero-text" style="color: var(--primary-bg); font-size: 4rem;">SOCIAL<br>REACH</h2>
+            </div>
+            <div class="flex-center">
+                <a href="https://t.me/Asliddin_4007" target="_blank" class="stat-card">
+                    <span>Telegram</span>
+                    <span style="opacity: 0.7;">@Asliddin_4007</span>
+                </a>
+                <a href="https://github.com/Asliddin4007" target="_blank" class="stat-card">
+                    <span>GitHub</span>
+                    <span style="opacity: 0.7;">@github_username</span>
+                </a>
+                <a href="https://www.linkedin.com/in/asliddin-patxullayev-3580452b2/" target="_blank" class="stat-card">
+                    <span>LinkedIn</span>
+                    <span style="opacity: 0.7;">@linkedin_username</span>
+                </a>
+            </div>
+        </section>
+        <section class="section footer">
+            <h1 class="hero-text" style="color: var(--highlight);">LET'S WORK</h1>
+            <h1 class="hero-text" style="color: var(--primary-bg);">TOGETHER</h1>
+        </section>
+    </div>
+
+<script>
+    // Grid ichidagi kartalar bosilganda individual sahifalarga silliq skrol qilish
+    document.querySelectorAll('.project-grid a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault(); 
+
+            const targetId = this.getAttribute('href');
+            const targetElement = document.querySelector(targetId);
+
+            if (targetElement) {
+                targetElement.scrollIntoView({
+                    behavior: 'smooth', 
+                    block: 'start'      
+                });
+            }
+        });
+    });
+</script>
+</body>
+</html>
